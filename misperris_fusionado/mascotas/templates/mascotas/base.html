@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Mis Perris - ONG Protección de Mascotas{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'mascotas/css/style.css' %}">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">🐕 Mis Perris</div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="{% url 'mascotas:index' %}">Inicio</a></li>
+                    <li><a href="{% url 'mascotas:galeria' %}">Galería</a></li>
+                    <li><a href="{% url 'mascotas:formulario' %}">Registrarse</a></li>
+                    <li><a href="{% url 'mascotas:quienes_somos' %}">Quienes Somos</a></li>
+                    
+                    {% if user.is_authenticated %}
+                        <li><a href="{% url 'mascotas:listas' %}">Panel Admin</a></li>
+                        <li><a href="{% url 'mascotas:user_logout' %}">Cerrar Sesión</a></li>
+                    {% else %}
+                        <li><a href="{% url 'mascotas:login' %}">Login</a></li>
+                    {% endif %}
+                </ul>
+                <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mensajes -->
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Contenido principal -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Mis Perris. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'mascotas/js/script.js' %}"></script>
+</body>
+</html>

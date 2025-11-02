@@ -1,0 +1,47 @@
+{% extends 'mascotas/base.html' %}
+{% load static %}
+
+{% block title %}Galería - Mis Perris{% endblock %}
+
+{% block content %}
+<section class="gallery-hero">
+    <div class="hero-content">
+        <h1>Mascotas Esperando un Hogar</h1>
+        <p>¡Conoce a nuestras adorables mascotas!</p>
+        <a href="{% url 'mascotas:formulario' %}" class="btn">Quiero Adoptar</a>
+    </div>
+</section>
+
+<section class="gallery-content">
+    <div class="container">
+        <h2>Galería de Mascotas</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 30px;">
+            Todas nuestras mascotas están vacunadas, desparasitadas y listas para un nuevo hogar.
+        </p>
+        
+        <div class="gallery-grid">
+            {% for mascota in mascotas %}
+            <div class="gallery-item">
+                {% if mascota.foto %}
+                <img src="{{ mascota.foto.url }}" alt="{{ mascota.nombre }}">
+                {% else %}
+                <img src="{% static 'mascotas/img/default-pet.jpg' %}" alt="{{ mascota.nombre }}">
+                {% endif %}
+                <div class="gallery-info">
+                    <h3>{{ mascota.nombre }}</h3>
+                    <p><strong>Raza:</strong> {{ mascota.raza }}</p>
+                    <p><strong>ID:</strong> {{ mascota.identificacion }}</p>
+                    {% if mascota.descripcion %}
+                    <p>{{ mascota.descripcion|truncatewords:15 }}</p>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="no-pets">
+                <p>No hay mascotas registradas aún.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

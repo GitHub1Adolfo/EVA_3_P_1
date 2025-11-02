@@ -1,0 +1,50 @@
+{% extends 'mascotas/base.html' %}
+{% load static %}
+
+{% block title %}Inicio - Mis Perris{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Mascotas Felices de Mis Perris</h1>
+        <p>¡Encuentra tu próxima mascota!</p>
+        <a href="{% url 'mascotas:galeria' %}" class="btn">Ver Galería</a>
+    </div>
+</section>
+
+<!-- Welcome Section -->
+<section class="welcome">
+    <div class="container">
+        <h2>Bienvenidos a nuestro refugio</h2>
+        <p>Somos una ONG dedicada al rescate, cuidado y adopción de mascotas abandonadas. 
+        Desde 2015 hemos ayudado a más de 500 animales a encontrar un hogar lleno de amor.</p>
+    </div>
+</section>
+
+<!-- Pets Gallery -->
+<section class="pets-gallery">
+    <div class="container">
+        <h3>Para muchos de nosotros las mascotas son miembros de la familia</h3>
+        <div class="pets-grid">
+            {% for mascota in mascotas_destacadas %}
+            <div class="pet-card">
+                {% if mascota.foto %}
+                <img src="{{ mascota.foto.url }}" class="pet-image" alt="{{ mascota.nombre }}">
+                {% else %}
+                <img src="{% static 'mascotas/img/default-pet.jpg' %}" class="pet-image" alt="{{ mascota.nombre }}">
+                {% endif %}
+                <div class="pet-info">
+                    <p class="pet-name">{{ mascota.nombre }}</p>
+                    <p class="pet-breed">{{ mascota.raza }}</p>
+                </div>
+            </div>
+            {% empty %}
+            <div class="no-pets">
+                <p>No hay mascotas registradas aún.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

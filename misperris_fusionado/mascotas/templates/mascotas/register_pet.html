@@ -1,0 +1,83 @@
+{% extends 'mascotas/base.html' %}
+{% load static %}
+
+{% block title %}Registrar Mascota - Mis Perris{% endblock %}
+
+{% block content %}
+<section class="gallery-hero">
+    <div class="hero-content">
+        <h1>Registrar Nueva Mascota</h1>
+        <p>Agregar mascota al sistema</p>
+    </div>
+</section>
+
+<section class="gallery-content">
+    <div class="container">
+        <div class="registration-container">
+            <div class="registration-form">
+                <h2>Datos de la Mascota</h2>
+                <form method="POST" enctype="multipart/form-data" class="signup-form">
+                    {% csrf_token %}
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nombre:</label>
+                            {{ form.nombre }}
+                        </div>
+                        <div class="form-group">
+                            <label>Raza:</label>
+                            {{ form.raza }}
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Identificación:</label>
+                        {{ form.identificacion }}
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Descripción:</label>
+                        {{ form.descripcion }}
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Foto:</label>
+                        {{ form.foto }}
+                    </div>
+
+                    <button type="submit" class="btn-register">Registrar Mascota</button>
+                    
+                    <p class="login-link">
+                        <a href="{% url 'mascotas:listas' %}">Volver al panel</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.registration-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.registration-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    resize: vertical;
+    min-height: 100px;
+}
+
+.registration-form input[type="file"] {
+    padding: 8px;
+}
+</style>
+{% endblock %}

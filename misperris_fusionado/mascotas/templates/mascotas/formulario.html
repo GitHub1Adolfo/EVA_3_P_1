@@ -1,0 +1,69 @@
+{% extends 'mascotas/base.html' %}
+{% load static %}
+
+{% block title %}Registro - Mis Perris{% endblock %}
+
+{% block content %}
+<section class="gallery-hero">
+    <div class="hero-content">
+        <h1>Únete a Mis Perris</h1>
+        <p>¡Crea tu cuenta y forma parte de nuestra comunidad!</p>
+    </div>
+</section>
+
+<section class="gallery-content">
+    <div class="container">
+        <div class="registration-container">
+            <div class="registration-form">
+                <h2>Crea una Cuenta</h2>
+                <form method="post" class="signup-form">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" id="nombres" name="nombres" 
+                                   placeholder="Nombres" required
+                                   value="{{ nombres|default:'' }}">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="apellidos" name="apellidos" 
+                                   placeholder="Apellidos" required
+                                   value="{{ apellidos|default:'' }}">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <input type="email" id="correo" name="correo" 
+                               placeholder="Correo Electrónico" required
+                               value="{{ correo|default:'' }}">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" id="usuario" name="usuario" 
+                                   placeholder="Usuario" required
+                                   value="{{ usuario|default:'' }}">
+                        </div>
+                        <div class="form-group">
+                            <input type="password" id="contraseña" name="contraseña" 
+                                   placeholder="Contraseña" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <input type="tel" id="telefono" name="telefono" 
+                               placeholder="Teléfono" required
+                               value="{{ telefono|default:'' }}">
+                    </div>
+                    
+                    <button type="submit" class="btn-register">Registrar</button>
+                    
+                    <p class="login-link">
+                        ¿Ya tienes cuenta? 
+                        <a href="{% url 'mascotas:login' %}">Ingresa Aquí</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

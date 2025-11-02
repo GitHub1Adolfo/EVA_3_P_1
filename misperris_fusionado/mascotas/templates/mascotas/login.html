@@ -1,0 +1,61 @@
+{% extends 'mascotas/base.html' %}
+{% load static %}
+
+{% block title %}Login - Mis Perris{% endblock %}
+
+{% block content %}
+<section class="gallery-hero">
+    <div class="hero-content">
+        <h1>Iniciar Sesión</h1>
+        <p>¡Bienvenido de vuelta!</p>
+    </div>
+</section>
+
+<section class="gallery-content">
+    <div class="container">
+        <div class="login-container">
+            <div class="login-form">
+                <h2>Acceder a tu Cuenta</h2>
+                
+                <form method="post" class="login-form-content">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <input type="text" 
+                               id="usuario" 
+                               name="usuario" 
+                               placeholder="Usuario o Correo" 
+                               required
+                               value="{{ usuario|default:'' }}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <input type="password" 
+                               id="contraseña" 
+                               name="contraseña" 
+                               placeholder="Contraseña" 
+                               required>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" name="recordar">
+                            Recordar sesión
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn-login">Iniciar Sesión</button>
+                    
+                    <div class="divider">
+                        <span>o</span>
+                    </div>
+                    
+                    <p class="register-link">
+                        ¿No tienes cuenta? 
+                        <a href="{% url 'mascotas:formulario' %}">Regístrate aquí</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

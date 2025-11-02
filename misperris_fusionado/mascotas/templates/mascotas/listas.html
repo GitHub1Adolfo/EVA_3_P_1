@@ -1,0 +1,169 @@
+{% extends 'mascotas/base.html' %}
+{% load static %}
+
+{% block title %}Panel Administrativo - Mis Perris{% endblock %}
+
+{% block content %}
+<section class="admin-panel">
+    <div class="container">
+        <h1>Panel de Gestión</h1>
+        
+        <!-- Sección Usuarios -->
+        <button class="session-header">
+            <div class="header-group">
+                <h2>Usuarios Administradores</h2>
+                <a href="{% url 'mascotas:register' %}" class="btn-add">+</a>
+            </div>
+        </button>
+        <div class="session-content">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Usuario</th>
+                        <th>Apellido</th>
+                        <th>RUN</th>
+                        <th>Email</th>
+                        <th>Teléfono</th>
+                        <th>Estado</th>
+                        <th>Admin</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user, profile in user_profiles %}
+                    <tr>
+                        <td>{{ user.username }}</td>
+                        <td>{{ profile.apellido|default:"" }}</td>
+                        <td>{{ profile.run|default:"" }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ profile.fono|default:"" }}</td>
+                        <td>{{ profile.estado|default:"" }}</td>
+                        <td>{% if user.is_staff %}Sí{% else %}No{% endif %}</td>
+                        <td>
+                            {% if request.user.id != user.id %}
+                            <a href="{% url 'mascotas:eliminar_usuario' user.id %}" 
+                               class="btn-eliminar"
+                               onclick="return confirm('¿Eliminar este usuario?');">Eliminar</a>
+                            <a href="{% url 'mascotas:actualizar_usuario' user.id %}" 
+                               class="btn-actualizar">Actualizar</a>
+                            {% else %}
+                            ---
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <hr>
+
+        <!-- Sección Mascotas -->
+        <button class="session-header">
+            <div class="header-group">
+                <h2>Mascotas</h2>
+                <a href="{% url 'mascotas:register_pet' %}" class="btn-add">+</a>
+            </div>
+        </button>
+        <div class="session-content">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Raza</th>
+                        <th>ID</th>
+                        <th>Foto</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mascota in mascotas %}
+                    <tr>
+                        <td>{{ mascota.nombre }}</td>
+                        <td>{{ mascota.raza }}</td>
+                        <td>{{ mascota.identificacion }}</td>
+                        <td>
+                            {% if mascota.foto %}
+                            <img src="{{ mascota.foto.url }}" alt="{{ mascota.nombre }}" 
+                                 style="width: 50px; height: 50px; object-fit: cover; border-radius: 5px;">
+                            {% else %}
+                            Sin foto
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'mascotas:eliminar_mascota' mascota.id %}" 
+                               class="btn-eliminar"
+                               onclick="return confirm('¿Eliminar esta mascota?');">Eliminar</a>
+                            <a href="{% url 'mascotas:actualizar_mascota' mascota.id %}" 
+                               class="btn-actualizar">Actualizar</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <hr>
+
+        <!-- Sección Adopciones -->
+        <button class="session-header">
+            <div class="header-group">
+                <h2>Adopciones</h2>
+                <a href="{% url 'mascotas:adopcion' %}" class="btn-add">+</a>
+            </div>
+        </button>
+        <div class="session-content">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>RUN Cliente</th>
+                        <th>Mascota</th>
+                        <th>ID Mascota</th>
+                        <th>Detalle</th>
+                        <th>Fecha</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for adopcion in adopciones %}
+                    <tr>
+                        <td>{{ adopcion.run_cliente }}</td>
+                        <td>{{ adopcion.nombre_mascota }}</td>
+                        <td>{{ adopcion.id_mascota }}</td>
+                        <td>{{ adopcion.detalle|truncatewords:10 }}</td>
+                        <td>{{ adopcion.fecha_adopcion|date:"d/m/Y" }}</td>
+                        <td>
+                            <a href="{% url 'mascotas:eliminar_adopcion' adopcion.id %}" 
+                               class="btn-eliminar"
+                               onclick="return confirm('¿Eliminar esta adopción?');">Eliminar</a>
+                            <a href="{% url 'mascotas:actualizar_adopcion' adopcion.id %}" 
+                               class="btn-actualizar">Actualizar</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6">No hay adopciones registradas.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<script>
+// Acordeón para secciones
+var acc = document.getElementsByClassName("session-header");
+for (var i = 0; i < acc.length; i++) {
+    acc[i].addEventListener("click", function() {
+        this.classList.toggle("active");
+        var content = this.nextElementSibling;
+        if (content.style.maxHeight) {
+            content.style.maxHeight = null;
+        } else {
+            content.style.maxHeight = content.scrollHeight + "px";
+        }
+    });
+}
+</script>
+{% endblock %}

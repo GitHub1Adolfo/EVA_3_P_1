@@ -1,0 +1,78 @@
+{% extends 'mascotas/base.html' %}
+{% load static %}
+
+{% block title %}Actualizar Adopción - Mis Perris{% endblock %}
+
+{% block content %}
+<section class="gallery-hero">
+    <div class="hero-content">
+        <h1>Actualizar Adopción</h1>
+        <p>Modificar datos de la adopción</p>
+    </div>
+</section>
+
+<section class="gallery-content">
+    <div class="container">
+        <div class="registration-container">
+            <div class="registration-form">
+                <h2>Editar Adopción</h2>
+                <form method="POST" class="signup-form">
+                    {% csrf_token %}
+                    
+                    <div class="form-group full-width">
+                        <label>RUN Cliente:</label>
+                        <input type="text" name="run_cliente" value="{{ adopcion.run_cliente }}" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nombre Mascota:</label>
+                            <input type="text" name="nombre_mascota" value="{{ adopcion.nombre_mascota }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>ID Mascota:</label>
+                            <input type="text" name="id_mascota" value="{{ adopcion.id_mascota }}" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Detalle:</label>
+                        <textarea name="detalle" rows="4">{{ adopcion.detalle }}</textarea>
+                    </div>
+
+                    <button type="submit" class="btn-register">Actualizar Adopción</button>
+                    
+                    <p class="login-link">
+                        <a href="{% url 'mascotas:listas' %}">Volver al panel</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.registration-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.registration-form input,
+.registration-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+}
+
+.registration-form textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,245 @@
+{% extends 'mascotas/base.html' %}
+{% load static %}
+
+{% block title %}Quienes Somos - Mis Perris{% endblock %}
+
+{% block content %}
+<section class="gallery-hero">
+    <div class="hero-content">
+        <h1>Quienes Somos</h1>
+        <p>Conoce más sobre nuestra misión</p>
+    </div>
+</section>
+
+<section class="gallery-content">
+    <div class="container">
+        <h2>Nuestra Historia</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Misión</h3>
+                <p>
+                    Mis Perris es una organización sin fines de lucro dedicada al rescate, 
+                    cuidado y reubicación de mascotas abandonadas. Fundada en 2015, nuestra 
+                    misión es proporcionar un hogar seguro y amoroso para cada animal que llega a nosotros.
+                </p>
+                
+                <h3>Visión</h3>
+                <p>
+                    Trabajamos incansablemente para educar a la comunidad sobre la tenencia 
+                    responsable de mascotas y promover la adopción como primera opción. 
+                    Nuestro equipo de voluntarios dedicados brinda atención médica, 
+                    rehabilitación y amor a cada uno de nuestros rescatados.
+                </p>
+                
+                <h3>Valores</h3>
+                <ul>
+                    <li>Amor incondicional hacia los animales</li>
+                    <li>Compromiso con el bienestar animal</li>
+                    <li>Transparencia en nuestras operaciones</li>
+                    <li>Educación comunitaria</li>
+                    <li>Trabajo en equipo</li>
+                </ul>
+                
+                <h3>Nuestro Compromiso</h3>
+                <p>
+                    Creemos que cada animal merece una segunda oportunidad y trabajamos 
+                    para hacer realidad esos finales felices. Únete a nosotros en esta 
+                    noble causa y ayúdanos a salvar más vidas.
+                </p>
+            </div>
+            
+            <div class="about-stats">
+                <div class="stat-card">
+                    <h4>500+</h4>
+                    <p>Mascotas rescatadas</p>
+                </div>
+                <div class="stat-card">
+                    <h4>450+</h4>
+                    <p>Adopciones exitosas</p>
+                </div>
+                <div class="stat-card">
+                    <h4>50+</h4>
+                    <p>Voluntarios activos</p>
+                </div>
+                <div class="stat-card">
+                    <h4>10</h4>
+                    <p>Años de experiencia</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.about-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 50px;
+    margin-top: 30px;
+}
+
+.about-text h3 {
+    color: #4FC3F7;
+    margin: 30px 0 15px 0;
+    font-size: 1.5rem;
+}
+
+.about-text p {
+    color: #666;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.about-text ul {
+    margin-left: 20px;
+    color: #666;
+}
+
+.about-text li {
+    margin-bottom: 8px;
+    line-height: 1.6;
+}
+
+.about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #4FC3F7, #29B6F6);
+    color: white;
+    padding: 30px 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(79, 195, 247, 0.3);
+}
+
+.stat-card h4 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .about-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}
+
+<!-- =====================================================
+     mascotas/templates/mascotas/register.html
+     ===================================================== -->
+{% extends 'mascotas/base.html' %}
+{% load static %}
+
+{% block title %}Registrar Administrador - Mis Perris{% endblock %}
+
+{% block content %}
+<section class="gallery-hero">
+    <div class="hero-content">
+        <h1>Registro de Administrador</h1>
+        <p>Crear nueva cuenta de administrador</p>
+    </div>
+</section>
+
+<section class="gallery-content">
+    <div class="container">
+        <div class="registration-container">
+            <div class="registration-form">
+                <h2>Nuevo Administrador</h2>
+                <form method="POST" class="signup-form">
+                    {% csrf_token %}
+                    
+                    <div class="form-group full-width">
+                        <label>Nombre de usuario:</label>
+                        {{ form.username }}
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Apellido:</label>
+                            {{ form.apellido }}
+                        </div>
+                        <div class="form-group">
+                            <label>RUN:</label>
+                            {{ form.run }}
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Correo electrónico:</label>
+                            {{ form.email }}
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono:</label>
+                            {{ form.fono }}
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label>Estado:</label>
+                        {{ form.estado }}
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Contraseña:</label>
+                            {{ form.password1 }}
+                        </div>
+                        <div class="form-group">
+                            <label>Confirmar contraseña:</label>
+                            {{ form.password2 }}
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-register">Registrar Administrador</button>
+                    
+                    <p class="login-link">
+                        <a href="{% url 'mascotas:listas' %}">Volver al panel</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.registration-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.registration-form select,
+.registration-form input {
+    width: 100%;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+}
+</style>
+{% endblock %}
